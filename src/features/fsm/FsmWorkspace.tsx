@@ -33,6 +33,7 @@ import type { LanguageCode } from '../../domain/localization';
 import { ValidationPanel } from '../validation/ValidationPanel';
 import { FsmScriptStudio } from '../fsm-script/FsmScriptStudio';
 import { TutorialOverlay } from '../tutorial/TutorialOverlay';
+import { FsmEventCatalog } from './FsmEventCatalog';
 import { ScreenLayerManager } from './ScreenLayerManager';
 import { fsmViewportCache, type FsmViewportContext } from './fsmViewportCache';
 const FsmWebGlGraph = lazy(() => import('./FsmWebGlGraph').then((module) => ({ default: module.FsmWebGlGraph })));
@@ -1155,6 +1156,7 @@ export function FsmWorkspace({ requestedStateId }: { requestedStateId?: string }
           </button>
         </header>
         <div className="sidebar-content">
+        <FsmEventCatalog project={project} editing={editing} language={language} />
         {selectedTransition ? (
           <>
             <TransitionLinkPreview transition={selectedTransition} language={language} fontGlyphs={fontGlyphs} labels={labels} />
